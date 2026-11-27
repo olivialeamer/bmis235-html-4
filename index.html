@@ -42,43 +42,67 @@
 <!-- ===== SAVE THIS SPACE ==============================================
      This box is empty on purpose. Leave it here. We will use it later.
      ===================================================================== -->
-<div class="showcase" id="map"> 
-  <!-- HTML: the title, the map with its coastline and state borders, and the popup text box (the pins are added by the JavaScript below) -->
-<div class="sc-wrap">
+<!-- HTML: title, the scrollable map with numbered pins, zoom buttons, and the text box with Prev/Next buttons -->
+<div class="showcase" id="map">
+  <div class="sc-wrap">
   <div class="sc-head">My West Coast Road Trip</div>
-  <div class="sc-sub">Tap a pin to see what we did</div>
 
-  <div class="sc-map">
-    <svg class="sc-svg" viewBox="0 0 340 400" role="img" aria-label="Stylized map of the Pacific coast from Washington down to Northern California, with the ocean on the left">
-      <path d="M150 0 C140 30,165 55,150 85 S130 125,148 155 S122 200,140 235 S118 275,138 305 S112 350,124 400 L340 400 L340 0 Z" fill="#63717E" fill-opacity="0.3" stroke="#63717E" stroke-width="2"/>
-      <line x1="150" y1="32" x2="340" y2="32" stroke="#63717E" stroke-width="1" stroke-dasharray="4 4"/>
-      <line x1="125" y1="297" x2="340" y2="297" stroke="#63717E" stroke-width="1" stroke-dasharray="4 4"/>
-      <path d="M20 60 q10 -6 20 0 t20 0" fill="none" stroke="#A1B5D8" stroke-width="2"/>
-      <path d="M35 140 q10 -6 20 0 t20 0" fill="none" stroke="#A1B5D8" stroke-width="2"/>
-      <path d="M15 250 q10 -6 20 0 t20 0" fill="none" stroke="#A1B5D8" stroke-width="2"/>
-      <path d="M30 340 q10 -6 20 0 t20 0" fill="none" stroke="#A1B5D8" stroke-width="2"/>
-      <text x="12" y="200" font-size="9">PACIFIC</text>
-      <text x="12" y="211" font-size="9">OCEAN</text>
-      <text x="332" y="44" font-size="9" text-anchor="end">WASHINGTON</text>
-      <text x="332" y="190" font-size="9" text-anchor="end">OREGON</text>
-      <text x="332" y="345" font-size="9" text-anchor="end">CALIFORNIA</text>
-    </svg>
-
-    <div class="sc-pop" aria-live="polite">
-      <button class="sc-close" type="button" aria-label="Close">&times;</button>
-      <div class="sc-title"></div>
-      <div class="sc-text"></div>
+  <div class="sc-mapbox">
+    <div class="sc-zoom">
+      <button class="sc-zin" type="button" aria-label="Zoom in">+</button>
+      <button class="sc-zout" type="button" aria-label="Zoom out">&minus;</button>
     </div>
+    <div class="sc-view">
+      <div class="sc-canvas">
+    <svg class="sc-svg" viewBox="0 0 223 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the Pacific coast from northern California to Washington with pins for each stop">
+      <path d="M67.6 800.0L67.6 800.0C67.5 799.5 68.9 799.0 66.9 797.0C64.9 795.0 58.7 791.7 55.4 788.0C52.0 784.3 48.9 780.3 46.8 775.0C44.6 769.7 42.4 761.0 42.4 756.0C42.4 751.0 45.6 748.3 46.8 745.0C48.0 741.7 47.8 740.2 49.6 736.0C51.4 731.8 55.6 727.0 57.5 720.0C59.5 713.0 60.7 699.5 61.1 694.0C61.6 688.5 59.8 691.0 60.4 687.0C61.0 683.0 63.8 676.8 64.7 670.0C65.7 663.2 66.3 651.0 66.2 646.0C66.1 641.0 65.5 643.3 64.0 640.0C62.6 636.7 59.2 629.0 57.5 626.0C55.9 623.0 54.0 625.2 54.0 622.0C54.0 618.8 57.1 610.7 57.5 607.0C58.0 603.3 57.8 601.8 56.8 600.0C55.9 598.2 53.5 598.8 51.8 596.0C50.1 593.2 48.6 587.7 46.8 583.0C45.0 578.3 41.8 572.2 41.0 568.0C40.2 563.8 41.6 562.0 41.7 558.0C41.8 554.0 42.1 548.3 41.7 544.0C41.4 539.7 40.5 535.0 39.6 532.0C38.6 529.0 37.4 528.7 36.0 526.0C34.5 523.3 30.9 520.3 30.9 516.0C30.9 511.7 34.3 504.7 36.0 500.0C37.6 495.3 39.6 493.0 41.0 488.0C42.4 483.0 43.3 474.2 44.6 470.0C45.9 465.8 47.7 466.3 48.9 463.0C50.1 459.7 50.4 455.0 51.8 450.0C53.2 445.0 55.7 438.8 57.5 433.0C59.3 427.2 61.7 420.0 62.6 415.0C63.4 410.0 62.6 407.8 62.6 403.0C62.6 398.2 62.3 391.2 62.6 386.0C62.8 380.8 63.4 377.2 64.0 372.0C64.6 366.8 65.7 361.7 66.2 355.0C66.7 348.3 66.8 338.0 66.9 332.0C67.0 326.0 66.3 323.7 66.9 319.0C67.5 314.3 69.5 308.0 70.5 304.0C71.5 300.0 72.1 299.3 72.7 295.0C73.3 290.7 74.0 282.8 74.1 278.0C74.2 273.2 73.5 270.3 73.4 266.0C73.3 261.7 72.9 256.3 73.4 252.0C73.9 247.7 76.3 244.8 76.3 240.0C76.3 235.2 73.7 227.8 73.4 223.0C73.0 218.2 73.5 214.7 74.1 211.0C74.7 207.3 76.7 205.3 77.0 201.0C77.2 196.7 77.0 189.2 75.5 185.0C74.1 180.8 69.7 179.3 68.3 176.0C67.0 172.7 67.7 170.2 67.6 165.0C67.5 159.8 68.1 151.7 67.6 145.0C67.1 138.3 65.5 130.7 64.7 125.0C64.0 119.3 64.5 118.5 63.3 111.0C62.1 103.5 59.7 87.7 57.5 80.0C55.4 72.3 52.4 71.7 50.4 65.0C48.3 58.3 46.8 46.0 45.3 40.0C43.9 34.0 44.8 34.0 41.7 29.0C38.6 24.0 29.7 14.8 26.6 10.0C23.5 5.2 23.6 1.7 23.0 0.0L223.0 0L223.0 800.0Z" fill="#e8ecf0" stroke="#63717E" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M161.1 0.0L171.2 10.0L179.8 20.0L178.4 38.0L176.2 50.0L174.1 67.0L176.2 73.0L161.9 80.0L151.1 90.0L149.6 95.0L154.7 93.0L169.0 83.0L184.9 73.0L192.1 60.0L188.5 40.0L188.5 19.0L197.8 2.0L195.7 0.0Z" fill="#c9d6ec" stroke="#63717E" stroke-width="0.8"/>
+      <path d="M69.8 173.0C71.9 174.2 76.4 178.2 82.7 180.0C89.1 181.8 100.1 183.2 107.9 184.0C115.7 184.8 122.9 184.3 129.5 185.0C136.1 185.7 142.7 184.7 147.5 188.0C152.3 191.3 156.5 198.0 158.3 205.0C160.1 212.0 156.7 224.7 158.3 230.0C159.8 235.3 162.8 235.0 167.6 237.0C172.4 239.0 179.0 243.2 187.0 242.0C195.1 240.8 209.8 232.0 215.8 230.0C221.8 228.0 221.8 230.0 223.0 230.0" fill="none" stroke="#A1B5D8" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="56.8" y1="600.0" x2="223.0" y2="600.0" stroke="#63717E" stroke-width="0.8" stroke-dasharray="3 3"/>
+      <polyline points="204.1,24.6 62.4,776.3 64.2,640.5 57.4,624.4 66.0,620.8 54.3,594.0 42.4,570.0 38.1,531.0 31.4,516.2 63.7,407.0 62.7,386.3 63.7,382.9 70.5,374.0 73.7,299.5 83.2,254.3" fill="none" stroke="#63717E" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/>
+      <text x="7" y="100">PACIFIC</text>
+      <text x="7" y="120">OCEAN</text>
+      <text x="101" y="65">WASHINGTON</text>
+      <text x="165" y="380">OREGON</text>
+      <text x="151" y="680">CALIFORNIA</text>
+    </svg>
+    <button class="sc-pin" type="button" data-i="0" style="left:91.51%;top:3.08%;" aria-label="Stop 1: Woodinville, WA"><span>1</span></button>
+    <button class="sc-pin" type="button" data-i="1" style="left:27.97%;top:97.04%;" aria-label="Stop 2: Honeydew, CA"><span>2</span></button>
+    <button class="sc-pin" type="button" data-i="2" style="left:28.77%;top:80.06%;" aria-label="Stop 3: Wilson Creek Beach"><span>3</span></button>
+    <button class="sc-pin" type="button" data-i="3" style="left:25.74%;top:78.05%;" aria-label="Stop 4: Crescent City, CA"><span>4</span></button>
+    <button class="sc-pin" type="button" data-i="4" style="left:29.61%;top:77.60%;" aria-label="Stop 5: Jedediah Smith Redwoods"><span>5</span></button>
+    <button class="sc-pin" type="button" data-i="5" style="left:24.35%;top:74.25%;" aria-label="Stop 6: Chetco River"><span>6</span></button>
+    <button class="sc-pin" type="button" data-i="6" style="left:19.03%;top:71.25%;" aria-label="Stop 7: Meyers Creek Beach"><span>7</span></button>
+    <button class="sc-pin" type="button" data-i="7" style="left:17.10%;top:66.38%;" aria-label="Stop 8: Prehistoric Gardens"><span>8</span></button>
+    <button class="sc-pin" type="button" data-i="8" style="left:14.06%;top:64.52%;" aria-label="Stop 9: Cape Blanco & Hughes House"><span>9</span></button>
+    <button class="sc-pin" type="button" data-i="9" style="left:28.55%;top:50.88%;" aria-label="Stop 10: Florence Dunes"><span>10</span></button>
+    <button class="sc-pin" type="button" data-i="10" style="left:28.13%;top:48.29%;" aria-label="Stop 11: Heceta Head Lighthouse"><span>11</span></button>
+    <button class="sc-pin" type="button" data-i="11" style="left:28.55%;top:47.86%;" aria-label="Stop 12: Muriel O. Ponsler Viewpoint"><span>12</span></button>
+    <button class="sc-pin" type="button" data-i="12" style="left:31.61%;top:46.75%;" aria-label="Stop 13: Siuslaw National Forest"><span>13</span></button>
+    <button class="sc-pin" type="button" data-i="13" style="left:33.06%;top:37.44%;" aria-label="Stop 14: God's Thumb"><span>14</span></button>
+    <button class="sc-pin" type="button" data-i="14" style="left:37.29%;top:31.79%;" aria-label="Stop 15: Tillamook Creamery"><span>15</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-panel" aria-live="polite">
+    <div class="sc-title">Tap a pin to begin</div>
+    <div class="sc-text">Pins follow our route from Woodinville down to Honeydew and back up the coast. The dashed line shows the order of our stops. Scroll or drag the map, use + and &minus; to zoom, or press Next.</div>
+  </div>
+  <div class="sc-nav">
+    <button class="sc-prev" type="button">&lsaquo; Prev</button>
+    <span class="sc-count"></span>
+    <button class="sc-next" type="button">Next &rsaquo;</button>
   </div>
 </div>
 
-<!-- CSS: brand font and colors, map frame, upright-number teardrop pins, and the popup text box. Every rule starts with .showcase so nothing else on the page changes -->
+<!-- CSS: brand font and colors, scrolling map frame, teardrop pins, text box and buttons. Every rule starts with .showcase so the rest of the page is untouched -->
 <style>
   .showcase .sc-wrap {
     font-family: 'Typewriter', 'American Typewriter', 'Courier New', Courier, monospace;
     color: #63717E;
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
     margin: 0 auto;
     box-sizing: border-box;
   }
@@ -89,199 +113,197 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     text-align: center;
-    padding-top: 2px;
-  }
-  .showcase .sc-sub {
-    font-size: 11px;
-    text-align: center;
     padding: 2px 0 8px;
   }
-  .showcase .sc-map {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 17 / 20;
+  .showcase .sc-mapbox { position: relative; }
+  .showcase .sc-view {
+    height: 260px;
+    overflow: auto;
     background: #dbe4f3;
     border: 2px solid #63717E;
     border-radius: 8px;
-    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .showcase .sc-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 223 / 800;
   }
   .showcase .sc-svg { display: block; width: 100%; height: 100%; }
   .showcase .sc-svg text {
     fill: #63717E;
     font-family: inherit;
+    font-size: 8px;
     letter-spacing: 1px;
+    opacity: 0.8;
   }
-
-  /* pins */
+  .showcase .sc-zoom {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .showcase .sc-zoom button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: #fff;
+    border: 2px solid #63717E;
+    border-radius: 6px;
+    color: #63717E;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .showcase .sc-zoom button:hover { background: #A1B5D8; }
   .showcase .sc-pin {
     position: absolute;
-    width: 22px;
-    height: 24px;
-    margin: -24px 0 0 -11px;
+    width: 18px;
+    height: 18px;
+    margin: -22px 0 0 -9px;
     padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .showcase .sc-pin::before {
-    content: "";
-    position: absolute;
-    left: 1px;
-    top: 0;
-    width: 20px;
-    height: 20px;
     background: #A1B5D8;
     border: 2px solid #63717E;
     border-radius: 50% 50% 50% 0;
     transform: rotate(-45deg);
-    transition: background 0.15s;
+    cursor: pointer;
+    color: #63717E;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: bold;
+    transition: background 0.15s, color 0.15s;
   }
   .showcase .sc-pin span {
-    position: relative;
     display: block;
-    width: 22px;
-    font-size: 10px;
-    font-weight: bold;
-    line-height: 20px;
+    width: 100%;
+    line-height: 14px;
     text-align: center;
-    color: #63717E;
+    transform: rotate(45deg);
   }
-  .showcase .sc-pin:hover::before,
-  .showcase .sc-pin:focus-visible::before { background: #fff; }
-  .showcase .sc-pin:focus-visible { outline: none; }
-  .showcase .sc-pin.sc-active { z-index: 2; }
-  .showcase .sc-pin.sc-active::before { background: #63717E; }
-  .showcase .sc-pin.sc-active span { color: #fff; }
-
-  /* popup text box */
-  .showcase .sc-pop {
-    display: none;
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    max-height: 44%;
-    padding: 8px 28px 8px 10px;
+  .showcase .sc-pin:hover,
+  .showcase .sc-pin:focus-visible { background: #fff; outline: none; z-index: 3; }
+  .showcase .sc-pin.sc-active { background: #63717E; color: #fff; z-index: 4; }
+  .showcase .sc-panel {
+    height: 120px;
+    margin-top: 8px;
+    padding: 8px 10px;
     background: #f6f8fc;
     border: 2px solid #63717E;
     border-left: 6px solid #A1B5D8;
     border-radius: 8px;
     overflow-y: auto;
-    z-index: 5;
   }
-  .showcase .sc-pop.sc-open { display: block; }
-  .showcase .sc-pop.sc-top { top: 8px; }
-  .showcase .sc-pop.sc-bottom { bottom: 8px; }
   .showcase .sc-title { font-size: 13px; font-weight: bold; margin-bottom: 4px; }
   .showcase .sc-text { font-size: 12px; line-height: 1.4; }
-  .showcase .sc-close {
-    position: absolute;
-    top: 2px;
-    right: 4px;
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    background: none;
-    border: 0;
+  .showcase .sc-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .showcase .sc-nav button {
+    padding: 4px 10px;
+    background: #A1B5D8;
+    border: 2px solid #63717E;
+    border-radius: 6px;
     color: #63717E;
     font-family: inherit;
-    font-size: 18px;
-    line-height: 20px;
+    font-size: 12px;
+    font-weight: bold;
     cursor: pointer;
   }
+  .showcase .sc-nav button:hover { background: #fff; }
+  .showcase .sc-count { font-size: 11px; }
 </style>
 
-<!-- JavaScript: holds every stop (position and story), builds the pins, and shows or hides the popup when a pin is clicked -->
+<!-- JavaScript: holds the text for each stop, shows it when a pin is clicked, centers the map on that pin, and runs zoom and Prev/Next -->
 <script>
   (function () {
     var wrap = document.querySelector('.showcase .sc-wrap');
     if (!wrap) return;
 
-    var map = wrap.querySelector('.sc-map');
-    var pop = wrap.querySelector('.sc-pop');
-    var title = wrap.querySelector('.sc-title');
-    var text = wrap.querySelector('.sc-text');
-    var closeBtn = wrap.querySelector('.sc-close');
-
-    // Edit stops here. x and y are the pin's position on the map in percent (0 to 100).
+    // Edit these to change what each pin says (same order as the pins: 1 to 15)
     var stops = [
-      { n: 'Woodinville, WA', x: 77.1, y: 6.0,
-        t: 'Where it all began. We loaded up the truck, pointed it south, and set off on the long drive toward the coast.' },
-      { n: 'Honeydew, CA', x: 70.6, y: 96.0,
-        t: "Our farthest-south stop, at Henrik's uncle's house tucked away in the hills of Northern California. We visited, then turned around and started the trip north along the coast." },
-      { n: 'Wilson Creek Beach, CA', x: 40.6, y: 90.5,
-        t: 'Our first beach stop of the trip. After a long drive we stretched our legs, walked the shoreline, and got our first real taste of the Pacific.' },
-      { n: 'Crescent City, CA', x: 47.1, y: 84.0,
-        t: 'A lunch stop in this harbor town, plus a lighthouse to check out while we were there. The first of several lighthouses on the trip.' },
-      { n: 'Jedediah Smith Redwoods', x: 41.8, y: 77.5,
-        t: 'We walked in among the giant redwoods, where the trees are enormous and the forest is so quiet that everything else fades away.' },
-      { n: 'Chetco River, OR', x: 49.4, y: 71.0,
-        t: 'Our first night sleeping in the truck, near the river. At 6 A.M. a man yelling outside woke us up, so we decided to get out of there and start the day early.' },
-      { n: 'Meyers Creek Beach, OR', x: 42.9, y: 64.5,
-        t: 'Our early start put us ahead of schedule, so we caught this hazy beach at low tide. We wandered across the rocks and found starfish and sea urchins.' },
-      { n: 'Prehistoric Gardens, OR', x: 50.0, y: 58.0,
-        t: 'A quick walk along a shady trail lined with life-size dinosaur statues, each with facts about the creature. Henrik got a good look up at the Brachiosaurus.' },
-      { n: 'Cape Blanco Lighthouse, OR', x: 44.1, y: 51.5,
-        t: 'The most memorable lighthouse of the trip, with a tour of the historic Hughes House. Our guide had every fact memorized word for word. Biggest lesson: have your house built by a Swedish man and it will last over 100 years.' },
-      { n: 'Florence, OR', x: 51.2, y: 45.0,
-        t: 'We stopped at the dunes, but dune buggies were racing through, so we only found one small quiet patch to walk around. After a while we just sat back and watched the buggies race.' },
-      { n: 'Heceta Head Lighthouse, OR', x: 45.9, y: 38.5,
-        t: 'One of the prettiest lighthouses on the coast, perched on a headland high above the ocean. A great place to stop and take in the view.' },
-      { n: 'Muriel O. Ponsler Viewpoint, OR', x: 52.4, y: 32.0,
-        t: 'We had dinner from the back of the truck and watched the sun set over the water. It was one of the best views of the whole trip.' },
-      { n: 'Siuslaw National Forest, OR', x: 46.5, y: 25.5,
-        t: 'Our second night on the road, parked on a quiet logging road in the forest. We woke up to a horse wandering nearby.' },
-      { n: "God's Thumb, OR", x: 54.1, y: 19.0,
-        t: 'A hike up to a rocky outcrop with a wide view over the coast. A good way to stretch our legs after days in the truck.' },
-      { n: 'Tillamook Factory, OR', x: 48.2, y: 12.5,
-        t: 'Our last stop. We toured the factory and finished the trip the best way possible: with ice cream.' }
+      { title: "1. Woodinville, WA", text: "Home base and the starting line. We loaded up the truck in Woodinville, Washington, and pointed it south toward the coast, with a long list of beaches, lighthouses and trails ahead of us." },
+      { title: "2. Honeydew, CA", text: "Our southernmost point: Henrik's uncle's house in the tiny town of Honeydew, California, tucked into the hills of Humboldt County. From here, every mile was a mile north." },
+      { title: "3. Wilson Creek Beach", text: "Our first beach stop of the trip. A rugged stretch of Northern California coast, where the creek runs out to meet the Pacific. The perfect place to stretch our legs after the drive." },
+      { title: "4. Crescent City, CA", text: "We stopped here for lunch and then went to see the lighthouse, which sits right at the water's edge. Crescent City is a classic little coastal town and a great spot to refuel before the redwoods." },
+      { title: "5. Jedediah Smith Redwoods", text: "Walking among towering old-growth redwoods, some of the tallest trees on earth. It's quiet, cool and green, and it's hard to take in until you're standing at the base looking up." },
+      { title: "6. Chetco River", text: "Our first night sleeping in the truck. The spot was peaceful until 6 A.M., when a man yelling outside woke us up. We decided to get out of there ASAP, which gave us a head start on the next day." },
+      { title: "7. Meyers Creek Beach", text: "Thanks to our early start, we got here at low tide on a hazy morning. We walked around the big rocks and found starfish and sea urchins hiding in the tide pools." },
+      { title: "8. Prehistoric Gardens", text: "A quick loop around a trail packed with life-size dinosaur statues, each with fun facts about it. Henrik came face to face with a Brachiosaurus. It's a little goofy and totally worth the stop." },
+      { title: "9. Cape Blanco & Hughes House", text: "The most memorable lighthouse of the trip, with a historic house tour at the Hughes House. Our guide had every fact and her script memorized perfectly. Biggest lesson: have your house built by a Swedish man and it will last over 100 years." },
+      { title: "10. Florence Dunes", text: "We stopped at the Oregon Dunes near Florence. Dune buggies were racing through most of the sand, so we found one small quiet area to wander, then sat back and watched the buggies race each other." },
+      { title: "11. Heceta Head Lighthouse", text: "Perched on a cliff high above the water, Heceta Head is one of the most photographed lighthouses on the Oregon coast. The views up and down the shoreline are stunning." },
+      { title: "12. Muriel O. Ponsler Viewpoint", text: "Dinner with a view. We parked here, ate in the back of the truck and watched the sun sink into the Pacific, with the whole beach to ourselves." },
+      { title: "13. Siuslaw National Forest", text: "After sunset we followed a logging road into the Siuslaw National Forest and set up the truck for the night. Our second night on the road ended with a surprise: we woke up to a horse." },
+      { title: "14. God's Thumb", text: "A hike up to God's Thumb, a rocky outcrop above the Pacific near Lincoln City, with sweeping views of the coast. Our big hike of the trip." },
+      { title: "15. Tillamook Creamery", text: "A sweet finish. We toured the Tillamook factory, watched how the cheese gets made, and of course got ice cream before heading home." }
     ];
 
-    var pins = [];
+    var view = wrap.querySelector('.sc-view');
+    var canvas = wrap.querySelector('.sc-canvas');
+    var pins = wrap.querySelectorAll('.sc-pin');
+    var title = wrap.querySelector('.sc-title');
+    var text = wrap.querySelector('.sc-text');
+    var count = wrap.querySelector('.sc-count');
+    var zoom = 1;
     var current = -1;
 
-    function hide() {
-      if (current > -1) pins[current].classList.remove('sc-active');
-      current = -1;
-      pop.classList.remove('sc-open');
+    function centerOn(el, smooth) {
+      var x = el.offsetLeft - view.clientWidth / 2;
+      var y = el.offsetTop - 10 - view.clientHeight / 2;
+      if (view.scrollTo) {
+        view.scrollTo({ left: x, top: y, behavior: smooth ? 'smooth' : 'auto' });
+      } else {
+        view.scrollLeft = x;
+        view.scrollTop = y;
+      }
     }
 
-    function show(i) {
-      if (current > -1) pins[current].classList.remove('sc-active');
-      current = i;
-      pins[i].classList.add('sc-active');
-      title.textContent = (i + 1) + '. ' + stops[i].n;
-      text.textContent = stops[i].t;
-      pop.classList.remove('sc-top', 'sc-bottom');
-      // Put the popup on the opposite half of the map so it never covers the selected pin
-      pop.classList.add(stops[i].y >= 50 ? 'sc-top' : 'sc-bottom', 'sc-open');
-      pop.scrollTop = 0;
+    function show(index, move) {
+      current = index;
+      for (var i = 0; i < pins.length; i++) {
+        pins[i].classList.toggle('sc-active', i === index);
+      }
+      title.textContent = stops[index].title;
+      text.textContent = stops[index].text;
+      count.textContent = (index + 1) + ' of ' + stops.length;
+      if (move) centerOn(pins[index], true);
     }
 
-    stops.forEach(function (s, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'sc-pin';
-      b.style.left = s.x + '%';
-      b.style.top = s.y + '%';
-      b.setAttribute('aria-label', 'Stop ' + (i + 1) + ': ' + s.n);
-      var label = document.createElement('span');
-      label.textContent = i + 1;
-      b.appendChild(label);
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (current === i) { hide(); } else { show(i); }
-      });
-      map.appendChild(b);
-      pins.push(b);
+    function setZoom(z) {
+      var cx = (view.scrollLeft + view.clientWidth / 2) / canvas.offsetWidth;
+      var cy = (view.scrollTop + view.clientHeight / 2) / canvas.offsetHeight;
+      zoom = Math.max(1, Math.min(4, z));
+      canvas.style.width = (zoom * 100) + '%';
+      view.scrollLeft = cx * canvas.offsetWidth - view.clientWidth / 2;
+      view.scrollTop = cy * canvas.offsetHeight - view.clientHeight / 2;
+    }
+
+    for (var i = 0; i < pins.length; i++) {
+      (function (n) {
+        pins[n].addEventListener('click', function () { show(n, true); });
+      })(i);
+    }
+
+    wrap.querySelector('.sc-zin').addEventListener('click', function () { setZoom(zoom + 1); });
+    wrap.querySelector('.sc-zout').addEventListener('click', function () { setZoom(zoom - 1); });
+    wrap.querySelector('.sc-next').addEventListener('click', function () {
+      show(current < stops.length - 1 ? current + 1 : 0, true);
+    });
+    wrap.querySelector('.sc-prev').addEventListener('click', function () {
+      show(current > 0 ? current - 1 : stops.length - 1, true);
     });
 
-    pop.addEventListener('click', function (e) { e.stopPropagation(); });
-    closeBtn.addEventListener('click', hide);
-    map.addEventListener('click', hide);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') hide();
-    });
+    // Start zoomed in a bit, looking at the first stop
+    setZoom(2);
+    centerOn(pins[0], false);
   })();
 </script>
 </div>
