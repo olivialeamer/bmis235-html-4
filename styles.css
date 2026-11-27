@@ -151,3 +151,14 @@ html { scroll-behavior: smooth; }
     border-radius: 10px;
 }
 .blk-gallery figcaption { text-align: center; font-size: 15px; margin-top: 6px; }
+
+/* CONTACT */
+.blk-contact {
+    text-align: center;
+    background-color: var(--blue-slate);
+    border-radius: 12px;
+    padding: 30px 20px;
+    margin: 30px auto;
+    max-width: 600px;
+}
+.blk-contact a { color: var(--porcelain); font-weight: bold; }   /* your brand color */
