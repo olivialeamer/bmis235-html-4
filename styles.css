@@ -93,18 +93,27 @@ footer {
     --muted-olive: #A4C497;
 }
 
+:root {
+    --blue-slate: #63717E;
+    --powder-blue: #A1B5D8;
+    --porcelain: #FFFCF7;
+    --frosted-mint: #E4F0D0;
+    --muted-olive: #A4C497;
+}
+
 /* BANNER */
 .blk-banner {
-    background-color: var(--muted-olive);
+    background-color: var(--blue-slate);
     color: var(--porcelain);
     text-align: center;
     padding: 60px 20px;
     border-radius: 12px;
+    border-bottom: 6px solid var(--muted-olive);
     margin: 20px auto;
     max-width: 900px;
 }
 .blk-banner h2 {
-    font-size: 60px;
+    font-size: 40px;
     margin: 0 0 10px 0;
 }
 .blk-banner p {
@@ -113,16 +122,15 @@ footer {
 }
 .blk-button {
     display: inline-block;
-    background-color: var(--frosted-mint);
-    color: var(--muted-olive);
+    background-color: var(--porcelain);
+    color: var(--blue-slate);
     padding: 12px 24px;
     border-radius: 8px;
     font-weight: bold;
     text-decoration: none;
 }
 .blk-button:hover {
-    background-color: var(--muted-olive);
-    color: var(--frosted-mint);
+    background-color: var(--frosted-mint);
 }
 
 html { scroll-behavior: smooth; }
